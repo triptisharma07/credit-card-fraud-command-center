@@ -34,7 +34,8 @@ Key KPIs
 | Fraud Count | 2,292 |
 | Total Fraud Amount | ₹ 3,29,461.03 |
 
-
+<details>
+<summary>Click to view Key Insights</summary>
 Key Insights
 
 - Payment Method: Credit Card has the highest fraud rate at 2.51%, while Digital Wallet is safest at 2.18%.
@@ -45,8 +46,7 @@ Key Insights
 - Risk Score: Transactions with risk score 80+ show fraud rates above 12%, validating the rule-based scoring logic.
 - Merchant Risk Level: High-risk merchants show 3.87% fraud rate vs Low-risk at 2.11%.
 - Hour: Late-night hours (0–5 AM) show elevated fraud rates up to 3.05%.
-
----
+</details>
 
 Dashboard Preview
 
@@ -58,7 +58,6 @@ Filtered View (Credit Card / Online)
 Power Query Cleaning
 ![Power Query](screenshots/02_power_query_cleaning.png)
 
----
 
 Repository Structure
 
