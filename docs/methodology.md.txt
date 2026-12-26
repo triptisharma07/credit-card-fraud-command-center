@@ -1,0 +1,39 @@
+ Methodology — Credit Card Fraud Risk Command Center
+
+ 1. Data Source
+- Kaggle: Credit Card Fraud Detection (500K Transactions)
+- Dataset link: https://www.kaggle.com/datasets/kuldeepjangra/credit-card-fraud-detection-500k-transactions
+- Total records loaded: 99,267 (after cleaning/filtering)
+
+ 2. Data Cleaning (Power Query)
+- Imported raw CSV via Data → From Text/CSV → Transform Data
+- Promoted headers, standardized data types (transaction_time as Date/Time, transaction_amount as Decimal, is_fraud as Whole Number)
+- Removed duplicates on transaction_id
+- Added derived columns:
+  - Hour = Time.Hour([transaction_time])
+  - DayOfWeek = Date.DayOfWeekName([transaction_time])
+  - IsLateNight = 1 if Hour between 0–5 else 0
+  - IsOnline = 1 if transaction_type = "Online" else 0
+  - HighRiskMerchant = 1 if merchant_category in {Electronics, Gaming, Entertainment, Luxury}
+  - RiskScore = sum of risk flags
+
+ 3. Fraud Analysis Logic
+- Rule-based flagging using:
+  - High-risk merchant categories
+  - Online transaction channels
+  - Cross-border transactions
+  - Late-night hours
+- `is_fraud` (0/1) used as target for fraud rate calculation (Average of is_fraud = Fraud Rate)
+
+ 4. Dashboard Design
+- 4 KPI Cards:
+  - Total Transactions: 99,267
+  - Overall Fraud Rate: 2.31%
+  - Fraud Count: 2,292
+  - Total Fraud Amount: ₹3,29,461.03
+- 8 PivotTables + 8 PivotCharts (Backend + Dashboard sheets)
+- 4 interactive Slicers: payment_method, transaction_type, device_type, country
+- All slicers connected via Report Connections for cross-filtering
+
+ 5. Tools Used
+- Microsoft Excel (Power Query, PivotTables, PivotCharts, Slicers, Data Model)
